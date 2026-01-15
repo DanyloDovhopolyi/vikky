@@ -29,7 +29,6 @@ export function AboutContent({ isVisible }: AboutContentProps) {
         <DescParagraph>{t.about.p4}</DescParagraph>
         <DescParagraph>{t.about.p5}</DescParagraph>
         <DescParagraph>{t.about.p6}</DescParagraph>
-        <DescParagraph>{t.about.p7}</DescParagraph>
       </Description>
 
       <Signature>
