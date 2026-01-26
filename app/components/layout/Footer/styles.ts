@@ -91,13 +91,12 @@ export const FooterLink = styled.li`
 
 export const ContactInfo = styled.div`
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: ${theme.spacing.md};
   justify-content: flex-start;
 
   @media (max-width: ${theme.breakpoints.md}) {
-    justify-content: center;
+    align-items: center;
   }
 `;
 

@@ -13,6 +13,11 @@ const instagramPostsData = [
     position: "center",
   },
   {
+    image: "/images/instagram/preview4.jpg",
+    link: "https://www.instagram.com/vikky_doch/reel/DT-jRN9DBiL/",
+    position: "top",
+  },
+  {
     image: "/images/instagram/preview2.jpg",
     link: "https://www.instagram.com/vikky_doch/reel/DR1w1FYDORU/",
     position: "center",
@@ -22,15 +27,11 @@ const instagramPostsData = [
     link: "https://www.instagram.com/vikky_doch/reel/DR_-URsjJ8D/",
     position: "top",
   },
-  {
-    image: "/images/instagram/preview4.jpg",
-    link: "https://www.instagram.com/vikky_doch/reel/DR_-IkIjMe9/",
-    position: "top",
-  },
+ 
   {
     image: "/images/instagram/preview5.jpg",
-    link: "https://www.instagram.com/vikky_doch/reel/DRyv5RyjXwI/",
-    position: "center",
+    link: "https://www.instagram.com/vikky_doch/reel/DT7XAzKjNv_/",
+    position: "center center",
   },
   {
     image: "/images/instagram/preview6.jpg",

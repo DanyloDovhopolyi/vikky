@@ -13,6 +13,10 @@ export function FooterContact() {
           <PhoneIcon />
           {t.footer.contact.phone}
         </ContactItem>
+        <ContactItem href="tel:+380991424888">
+          <PhoneIcon />
+          {t.footer.contact.phone2}
+        </ContactItem>
         <ContactItem
           href="https://www.google.com/maps/search/?api=1&query=вул.+Пашутінська,+57а,+Кропивницький,+Україна"
           target="_blank"
