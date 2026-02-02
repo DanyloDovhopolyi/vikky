@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Button } from "@/app/components/ui";
 import { CheckIcon } from "@/app/images/icons";
 import { useTranslations } from "@/app/i18n";
+import { INSTAGRAM_DIRECT_NEW_URL } from "@/app/lib/socialLinks";
 import {
   ImageWrapper,
   ImageGrid,
@@ -73,9 +74,7 @@ export function CoursePreview({
 
         <ButtonWrapper>
           <CTAButton
-            href="https://ig.me/m/vikky_doch"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={INSTAGRAM_DIRECT_NEW_URL}
             $size="lg"
             $variant="primary"
           >
