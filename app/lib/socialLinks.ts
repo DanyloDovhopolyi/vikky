@@ -5,4 +5,7 @@ export const INSTAGRAM_DM_URL = `https://ig.me/m/${INSTAGRAM_USERNAME}`;
 
 export const INSTAGRAM_PROFILE_URL = `https://www.instagram.com/${INSTAGRAM_USERNAME}/`;
 
+// Telegram contact (works reliably inside Instagram in-app browser).
+export const TELEGRAM_CHAT_URL = "https://t.me/+380998466361";
+
 

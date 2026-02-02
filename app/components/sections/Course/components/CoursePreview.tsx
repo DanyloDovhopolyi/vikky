@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Button } from "@/app/components/ui";
 import { CheckIcon } from "@/app/images/icons";
 import { useTranslations } from "@/app/i18n";
-import { INSTAGRAM_DM_URL } from "@/app/lib/socialLinks";
+import { TELEGRAM_CHAT_URL } from "@/app/lib/socialLinks";
 import {
   ImageWrapper,
   ImageGrid,
@@ -74,7 +74,7 @@ export function CoursePreview({
 
         <ButtonWrapper>
           <CTAButton
-            href={INSTAGRAM_DM_URL}
+            href={TELEGRAM_CHAT_URL}
             $size="lg"
             $variant="primary"
           >
