@@ -1,5 +1,5 @@
 import { useTranslations } from "@/app/i18n";
-import { INSTAGRAM_DIRECT_NEW_URL } from "@/app/lib/socialLinks";
+import { INSTAGRAM_DM_URL } from "@/app/lib/socialLinks";
 import {
   CTASection as StyledCTASection,
   CTATitle,
@@ -15,7 +15,7 @@ export function CTASection() {
       <CTATitle>{t.course.details.cta.title}</CTATitle>
       <CTAText>{t.course.details.cta.description}</CTAText>
       <CTAButton
-        href={INSTAGRAM_DIRECT_NEW_URL}
+        href={INSTAGRAM_DM_URL}
         $size="lg"
         $variant="secondary"
       >
