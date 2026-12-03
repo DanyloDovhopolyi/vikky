@@ -66,18 +66,11 @@ export const InstagramGridWrapper = styled.div`
   }
 `;
 
-export const InstagramPostLink = styled.a<{
-  $isVisible: boolean;
-  $index: number;
-}>`
+export const InstagramPostLink = styled.a`
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
   cursor: pointer;
-  opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
-  transform: scale(${({ $isVisible }) => ($isVisible ? 1 : 0.9)});
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-delay: ${({ $index }) => $index * 0.05}s;
 
   img {
     object-fit: cover;

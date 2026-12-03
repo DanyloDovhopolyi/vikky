@@ -10,8 +10,12 @@ export default function Footer() {
 
   const navigationLinks = useMemo(
     () => [
-      { href: "#course", label: t.footer.navigation.education },
-      { href: "#about", label: t.footer.navigation.about },
+      { href: "/#services", label: t.footer.navigation.services },
+      { href: "/course", label: t.footer.navigation.education },
+      { href: "/prices", label: t.footer.navigation.prices },
+      { href: "/sizes", label: t.footer.navigation.sizes },
+      { href: "/#about", label: t.footer.navigation.about },
+      { href: "/#contacts", label: t.footer.navigation.contacts },
     ],
     [t.footer.navigation]
   );

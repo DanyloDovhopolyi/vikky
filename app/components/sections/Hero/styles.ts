@@ -1,132 +1,109 @@
-import styled, { keyframes } from "styled-components";
+import styled from "styled-components";
+import { motion } from "motion/react";
 import { theme } from "@/app/styles/theme";
 import { Container, ButtonLink } from "@/app/components/ui";
+import { stitch } from "../shared";
 
-export const fadeInUp = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-`;
+export const HeroSection = styled(motion.section)`
+  background-color: ${theme.colors.background.primary};
+  padding: 140px 0 ${theme.spacing["3xl"]};
 
-export const HeroSection = styled.section`
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-`;
-
-export const BackgroundImage = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-
-  img {
-    object-fit: cover;
-    object-position: center;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      ${theme.colors.primary.main} 0%,
-      ${theme.colors.primary.main} 20%,
-      rgba(61, 24, 35, 0.85) 35%,
-      rgba(92, 36, 52, 0.4) 50%,
-      rgba(92, 36, 52, 0.15) 65%,
-      transparent 80%
-    );
+  @media (max-width: ${theme.breakpoints.md}) {
+    padding: 104px 0 ${theme.spacing["2xl"]};
   }
 `;
 
-export const HeroContainer = styled(Container)`
-  position: relative;
-  z-index: 1;
+export const HeroGrid = styled(Container)`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: ${theme.spacing["3xl"]};
-  align-items: center;
-  min-height: 100vh;
-  padding-top: 100px;
-  padding-bottom: ${theme.spacing["3xl"]};
+  align-items: end;
 
   @media (max-width: ${theme.breakpoints.lg}) {
     grid-template-columns: 1fr;
-    text-align: center;
+    gap: ${theme.spacing["2xl"]};
   }
 `;
 
-export const HeroContentWrapper = styled.div`
-  max-width: 600px;
-
-  @media (max-width: ${theme.breakpoints.lg}) {
-    margin: 0 auto;
-  }
+export const Copy = styled.div`
+  padding-bottom: ${theme.spacing.lg};
 `;
 
-export const HeroTitle = styled.h1`
-  font-family: ${theme.typography.fontFamily.heading};
-  font-size: clamp(2.5rem, 5vw, ${theme.typography.fontSize["5xl"]});
-  font-weight: ${theme.typography.fontWeight.semibold};
-  line-height: ${theme.typography.lineHeight.tight};
-  color: ${theme.colors.white};
-  margin-bottom: ${theme.spacing.lg};
-  white-space: pre-line;
-  opacity: 0;
-  animation: ${fadeInUp} 0.8s ease forwards;
-  animation-delay: 0.2s;
-`;
+/* one line of the hero copy that rises in turn */
+export const Rise = styled(motion.div)``;
 
-export const HeroSubtitle = styled.p`
-  font-family: ${theme.typography.fontFamily.body};
-  font-size: ${theme.typography.fontSize.lg};
-  line-height: ${theme.typography.lineHeight.relaxed};
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: ${theme.spacing.md};
-  white-space: pre-line;
-  opacity: 0;
-  animation: ${fadeInUp} 0.8s ease forwards;
-  animation-delay: 0.4s;
-
-  @media (max-width: ${theme.breakpoints.md}) {
-    font-size: ${theme.typography.fontSize.lg};
-  }
-`;
-
-export const HeroText = styled.p`
-  font-family: ${theme.typography.fontFamily.body};
-  font-size: ${theme.typography.fontSize.base};
-  line-height: ${theme.typography.lineHeight.relaxed};
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: ${theme.spacing.xl};
-  white-space: pre-line;
-  opacity: 0;
-  animation: ${fadeInUp} 0.8s ease forwards;
-  animation-delay: 0.6s;
-
-  @media (max-width: ${theme.breakpoints.md}) {
-    font-size: ${theme.typography.fontSize.sm};
-  }
-`;
-
-export const HeroButtons = styled.div`
+/* Brand block: the line-drawn logo, the motto and where we are. */
+export const Brand = styled.div`
   display: flex;
-  gap: ${theme.spacing.md};
-  opacity: 0;
-  animation: ${fadeInUp} 0.8s ease forwards;
-  animation-delay: 0.8s;
+  align-items: center;
+  gap: ${theme.spacing.xl};
+  margin-bottom: ${theme.spacing.xl};
 
-  @media (max-width: ${theme.breakpoints.lg}) {
-    justify-content: center;
+  @media (max-width: ${theme.breakpoints.sm}) {
+    gap: ${theme.spacing.md};
   }
+`;
+
+/* the round line-drawn emblem: mother and daughters */
+export const Logo = styled(motion.div)`
+  flex-shrink: 0;
+  width: 220px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    width: 136px;
+  }
+`;
+
+export const Tagline = styled.p`
+  font-family: ${theme.typography.fontFamily.accent};
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: ${theme.colors.primary.main};
+`;
+
+export const Place = styled.p`
+  font-size: ${theme.typography.fontSize.sm};
+  line-height: ${theme.typography.lineHeight.snug};
+  color: ${theme.colors.text.secondary};
+  margin-top: ${theme.spacing.sm};
+`;
+
+export const Seam = styled(motion.div)`
+  height: 2px;
+  margin-bottom: ${theme.spacing.xl};
+  background: ${stitch()};
+`;
+
+export const Title = styled(motion.h1)`
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  white-space: pre-line;
+  margin-bottom: ${theme.spacing.lg};
+`;
+
+export const Subtitle = styled.p`
+  max-width: 46ch;
+  font-size: ${theme.typography.fontSize.md};
+  line-height: ${theme.typography.lineHeight.relaxed};
+  color: ${theme.colors.text.secondary};
+
+  /* doubled selector: it is the last child of its animation wrapper, and the
+     global p:last-child rule would otherwise drop this spacing */
+  && {
+    margin-bottom: ${theme.spacing.xl};
+  }
+`;
+
+export const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${theme.spacing.md};
 
   @media (max-width: ${theme.breakpoints.sm}) {
     flex-direction: column;
@@ -137,118 +114,70 @@ export const HeroButtons = styled.div`
   }
 `;
 
-export const PrimaryButton = styled(ButtonLink)`
-  background-color: ${theme.colors.secondary.main};
+export const Action = ButtonLink;
+
+export const PricesLink = styled.a`
+  display: inline-block;
+  margin-top: ${theme.spacing.lg};
   color: ${theme.colors.primary.main};
-  border-color: ${theme.colors.secondary.main};
+  font-weight: ${theme.typography.fontWeight.medium};
+  text-decoration: underline;
+  text-underline-offset: 4px;
+`;
 
-  &:hover {
-    background-color: ${theme.colors.white};
-    border-color: ${theme.colors.white};
+export const Facts = styled.dl`
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: ${theme.spacing["2xl"]};
+  margin-top: ${theme.spacing["2xl"]};
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    gap: ${theme.spacing.lg};
   }
 `;
 
-export const OutlineButton = styled(ButtonLink)`
-  background-color: transparent;
-  color: ${theme.colors.white};
-  border: 2px solid ${theme.colors.white};
-
-  &:hover {
-    background-color: ${theme.colors.white};
-    color: ${theme.colors.primary.main};
-  }
-`;
-
-export const ScrollIndicatorWrapper = styled.div`
-  position: absolute;
-  bottom: ${theme.spacing.xl};
-  left: 50%;
-  transform: translateX(-50%);
+export const Fact = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: ${theme.spacing.sm};
-  color: ${theme.colors.white};
-  opacity: 0;
-  animation: ${fadeInUp} 0.8s ease forwards;
-  animation-delay: 1s;
-  cursor: pointer;
 
-  @media (max-width: ${theme.breakpoints.md}) {
-    display: none;
+  dt {
+    order: 2;
+    max-width: 14ch;
+    font-size: ${theme.typography.fontSize.sm};
+    line-height: ${theme.typography.lineHeight.snug};
+    color: ${theme.colors.text.secondary};
+  }
+
+  dd {
+    order: 1;
+    font-family: ${theme.typography.fontFamily.accent};
+    font-size: ${theme.typography.fontSize["3xl"]};
+    font-weight: ${theme.typography.fontWeight.semibold};
+    line-height: 1.1;
+    color: ${theme.colors.text.primary};
   }
 `;
 
-export const ScrollText = styled.span`
-  font-size: ${theme.typography.fontSize.xs};
-  text-transform: uppercase;
-  letter-spacing: ${theme.typography.letterSpacing.widest};
-`;
-
-const scrollBounce = keyframes`
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(8px);
-  }
-`;
-
-export const ScrollIcon = styled.div`
-  width: 24px;
-  height: 40px;
-  border: 2px solid ${theme.colors.white};
-  border-radius: 12px;
+export const Figure = styled.figure`
   position: relative;
+  aspect-ratio: 4 / 5;
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 8px;
-    background-color: ${theme.colors.white};
-    border-radius: 2px;
-    animation: ${scrollBounce} 1.5s ease-in-out infinite;
+  @media (max-width: ${theme.breakpoints.lg}) {
+    max-width: 440px;
+    width: 100%;
   }
 `;
 
-export const FloatingElements = styled.div`
+/* the photo is still: the movement belongs to the words and the seam */
+export const Photo = styled.div`
   position: absolute;
   inset: 0;
-  pointer-events: none;
   overflow: hidden;
-  z-index: 0;
-`;
+  box-shadow: 0 40px 60px -36px rgba(42, 29, 23, 0.5);
 
-const floatAnimation = keyframes`
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
+  img {
+    object-fit: cover;
+    object-position: center 30%;
   }
-  50% {
-    transform: translateY(-20px) rotate(5deg);
-  }
-`;
-
-export const FloatingShape = styled.div<{
-  $delay: string;
-  $size: string;
-  $top: string;
-  $left: string;
-}>`
-  position: absolute;
-  width: ${({ $size }) => $size};
-  height: ${({ $size }) => $size};
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.1) 0%,
-    transparent 70%
-  );
-  top: ${({ $top }) => $top};
-  left: ${({ $left }) => $left};
-  animation: ${floatAnimation} 6s ease-in-out infinite;
-  animation-delay: ${({ $delay }) => $delay};
 `;

@@ -1,4 +1,3 @@
-import { useStaggeredReveal } from "@/app/hooks/useScrollReveal";
 import { InstagramGridWrapper } from "../styles";
 import { InstagramPost } from "./InstagramPost";
 
@@ -15,19 +14,15 @@ type InstagramGridProps = {
 };
 
 export function InstagramGrid({ posts }: InstagramGridProps) {
-  const { containerRef, visibleItems } = useStaggeredReveal(posts.length, 100);
-
   return (
-    <InstagramGridWrapper ref={containerRef}>
-      {posts.map((post, index) => (
+    <InstagramGridWrapper>
+      {posts.map((post) => (
         <InstagramPost
           key={post.id}
           image={post.image}
           link={post.link}
           alt={post.alt}
           position={post.position}
-          isVisible={visibleItems[index]}
-          index={index}
         />
       ))}
     </InstagramGridWrapper>

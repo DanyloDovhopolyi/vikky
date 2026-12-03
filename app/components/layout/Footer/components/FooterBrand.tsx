@@ -1,5 +1,5 @@
 import { useTranslations } from "@/app/i18n";
-import { InstagramIcon, FacebookIcon, TelegramIcon } from "@/app/images/icons";
+import { InstagramIcon, TelegramIcon } from "@/app/images/icons";
 import {
   FooterColumn,
   Logo,
@@ -23,14 +23,6 @@ export function FooterBrand() {
           aria-label="Instagram"
         >
           <InstagramIcon />
-        </SocialLink>
-        <SocialLink
-          href="https://www.facebook.com/vika.viktoriya.9231"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Facebook"
-        >
-          <FacebookIcon />
         </SocialLink>
 
         <SocialLink

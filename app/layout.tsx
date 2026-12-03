@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter, Cormorant_Garamond } from "next/font/google";
+import { Inter, Cormorant_Garamond } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 import "./globals.css";
-
-const playfair = Playfair_Display({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-playfair",
-  display: "swap",
-});
+import { uk } from "./i18n/uk";
+import { theme } from "./styles/theme";
+import {
+  SITE_URL,
+  INSTAGRAM_PROFILE_URL,
+  TELEGRAM_CHAT_URL,
+} from "./lib/socialLinks";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -22,68 +23,37 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const { seo, footer } = uk;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vikky-doch | Український бренд  одягу",
+    default: seo.title,
     template: "%s | Vikky-doch",
   },
-  description:
-    "Vikky-Doch — український бренд одягу, створений з теплом і сенсом.",
-  keywords: [
-    "український одяг",
-    "етнічний одяг",
-    "вишиванки",
-    "українська мода",
-    "ручна робота",
-    "Vikky-doch",
-    "українські традиції",
-    "весільні сукні",
-    "авторський одяг",
-    "костюм",
-    "курс крою та шиття",
-    "курс шиття",
-    "курс крою",
-    "курс шиття для початківців",
-    "курс крою для початківців",
-  ],
+  description: seo.description,
+  applicationName: "Vikky-doch",
   authors: [{ name: "Vikky-doch" }],
-  creator: "Vikky-doch",
-  publisher: "Vikky-doch",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-
   alternates: {
     canonical: "/",
-    languages: {
-      "uk-UA": "/uk",
-    },
   },
   openGraph: {
     type: "website",
     locale: "uk_UA",
-
+    url: "/",
     siteName: "Vikky-doch",
-    title: "Vikky-doch | Український бренд одягу",
-    description:
-      "Vikky-Doch — український бренд одягу, створений з теплом і сенсом.",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Vikky-doch - Український бренд одягу",
-      },
-    ],
+    title: seo.title,
+    description: seo.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vikky-doch | Український бренд одягу",
-    description:
-      "Vikky-Doch — український бренд одягу, створений з теплом і сенсом.",
-    images: ["/images/og-image.jpg"],
+    title: seo.title,
+    description: seo.description,
   },
   robots: {
     index: true,
@@ -98,8 +68,43 @@ export const metadata: Metadata = {
   },
 };
 
+// Structured data so Google can show the atelier as a local business
+// (address, phones, links) in search and on Maps.
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${SITE_URL}/#business`,
+  name: "Vikky-doch",
+  description: seo.description,
+  url: SITE_URL,
+  image: `${SITE_URL}/opengraph-image.jpg`,
+  telephone: ["+380998466361", "+380991424888"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Пашутінська, 57а",
+    addressLocality: "Кропивницький",
+    addressCountry: "UA",
+  },
+  areaServed: "Кропивницький",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "10:00",
+      closes: "17:00",
+    },
+  ],
+  knowsAbout: [
+    "Пошиття одягу на замовлення",
+    "Підгонка та ремонт одягу",
+    "Курси крою та шиття",
+  ],
+  sameAs: [INSTAGRAM_PROFILE_URL, TELEGRAM_CHAT_URL],
+  slogan: footer.description,
+};
+
 export const viewport: Viewport = {
-  themeColor: "#5C2434",
+  themeColor: theme.colors.primary.main,
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -113,9 +118,15 @@ export default function RootLayout({
   return (
     <html
       lang="uk"
-      className={`${playfair.variable} ${inter.variable} ${cormorant.variable}`}
+      className={`${inter.variable} ${cormorant.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessJsonLd),
+          }}
+        />
         <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
       </body>
     </html>

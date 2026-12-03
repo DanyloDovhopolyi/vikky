@@ -44,7 +44,7 @@ export const HeroImage = styled.div`
     background: linear-gradient(
       to right,
       ${theme.colors.overlay} 0%,
-      rgba(92, 36, 52, 0.4) 50%,
+      rgba(61, 43, 34, 0.4) 50%,
       transparent 100%
     );
   }

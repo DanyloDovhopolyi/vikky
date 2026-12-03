@@ -1,20 +1,37 @@
 "use client";
 
 import { Container } from "@/app/components/ui";
-import { useScrollReveal } from "@/app/hooks/useScrollReveal";
-import { AboutSection, AboutContainer } from "./styles";
+import { useTranslations } from "@/app/i18n";
+import {
+  AboutSection,
+  AboutContainer,
+  PrinciplesTitle,
+  Principles,
+  Principle,
+} from "./styles";
 import { AboutImage, AboutContent } from "./components";
 
 export default function About() {
-  const { ref: sectionRef, isVisible } = useScrollReveal<HTMLElement>();
+  const t = useTranslations();
+  const p = t.philosophy;
 
   return (
-    <AboutSection id="about" ref={sectionRef}>
+    <AboutSection id="about">
       <Container>
         <AboutContainer>
-          <AboutImage isVisible={isVisible} />
-          <AboutContent isVisible={isVisible} />
+          <AboutImage />
+          <AboutContent />
         </AboutContainer>
+
+        <PrinciplesTitle>{p.title}</PrinciplesTitle>
+        <Principles>
+          {p.items.map((item) => (
+            <Principle key={item.title}>
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+            </Principle>
+          ))}
+        </Principles>
       </Container>
     </AboutSection>
   );

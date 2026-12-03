@@ -20,11 +20,8 @@ export const AboutContainer = styled.div`
   }
 `;
 
-export const ImageWrapper = styled.div<{ $isVisible: boolean }>`
+export const ImageWrapper = styled.div`
   position: relative;
-  opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
-  transform: translateX(${({ $isVisible }) => ($isVisible ? "0" : "-50px")});
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 
   @media (max-width: ${theme.breakpoints.lg}) {
     max-width: 500px;
@@ -35,9 +32,9 @@ export const ImageWrapper = styled.div<{ $isVisible: boolean }>`
 export const MainImage = styled.div`
   position: relative;
   aspect-ratio: 4/5;
-  border-radius: ${theme.borderRadius.lg};
+
   overflow: hidden;
-  box-shadow: ${theme.shadows.xl};
+  box-shadow: 0 32px 48px -32px rgba(42, 29, 23, 0.45);
 
   img {
     object-fit: cover;
@@ -62,28 +59,7 @@ export const FloatingAccent = styled.div`
   }
 `;
 
-export const ContentWrapper = styled.div<{ $isVisible: boolean }>`
-  opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
-  transform: translateX(${({ $isVisible }) => ($isVisible ? "0" : "50px")});
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-delay: 0.2s;
-`;
-
-export const SectionLabel = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: ${theme.spacing.sm};
-  font-size: ${theme.typography.fontSize.sm};
-  font-weight: ${theme.typography.fontWeight.medium};
-  letter-spacing: ${theme.typography.letterSpacing.wide};
-  color: ${theme.colors.primary.main};
-  margin-bottom: ${theme.spacing.md};
-
-  &::before {
-    content: "—";
-    color: ${theme.colors.primary.main};
-  }
-`;
+export const ContentWrapper = styled.div``;
 
 export const Title = styled(H2)`
   margin-bottom: ${theme.spacing.lg};
@@ -117,4 +93,72 @@ export const SignatureText = styled.span`
   font-size: ${theme.typography.fontSize.xl};
   font-style: italic;
   color: ${theme.colors.primary.main};
+`;
+
+export const MoreStory = styled.details`
+  margin-top: ${theme.spacing.md};
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: ${theme.spacing.sm};
+    color: ${theme.colors.primary.main};
+    font-weight: ${theme.typography.fontWeight.medium};
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-bottom: ${theme.spacing.md};
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] summary {
+    display: none;
+  }
+`;
+
+export const PrinciplesTitle = styled.h3`
+  margin: ${theme.spacing["3xl"]} 0 ${theme.spacing.lg};
+
+  @media (max-width: ${theme.breakpoints.md}) {
+    margin-top: ${theme.spacing["2xl"]};
+  }
+`;
+
+export const Principles = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: ${theme.spacing.xl};
+
+  @media (max-width: ${theme.breakpoints.lg}) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+`;
+
+export const Principle = styled.li`
+  padding-top: ${theme.spacing.md};
+  border-top: 1px solid ${theme.colors.primary.main};
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    padding-bottom: ${theme.spacing.lg};
+  }
+
+  h4 {
+    font-size: ${theme.typography.fontSize.xl};
+    margin-bottom: ${theme.spacing.sm};
+  }
+
+  p {
+    font-size: ${theme.typography.fontSize.sm};
+    color: ${theme.colors.text.secondary};
+    line-height: ${theme.typography.lineHeight.relaxed};
+  }
 `;

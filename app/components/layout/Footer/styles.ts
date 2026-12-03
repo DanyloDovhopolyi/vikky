@@ -7,10 +7,11 @@ export const FooterWrapper = styled.footer`
   position: relative;
   color: ${theme.colors.white};
   padding: ${theme.spacing["3xl"]} 0 ${theme.spacing.xl};
-  background-image: url("/images/bg.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: ${theme.colors.primary.dark};
+
+  @media (max-width: ${theme.breakpoints.lg}) {
+    padding-bottom: calc(${theme.spacing.xl} + 72px + env(safe-area-inset-bottom));
+  }
 `;
 
 export const FooterContainer = styled.div`

@@ -6,8 +6,6 @@ type InstagramPostProps = {
   link: string;
   alt: string;
   position: string;
-  isVisible: boolean;
-  index: number;
 };
 
 export function InstagramPost({
@@ -15,16 +13,12 @@ export function InstagramPost({
   link,
   alt,
   position,
-  isVisible,
-  index,
 }: InstagramPostProps) {
   return (
     <InstagramPostLink
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      $isVisible={isVisible}
-      $index={index}
     >
       <Image
         src={image}

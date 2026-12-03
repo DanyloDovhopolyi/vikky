@@ -84,8 +84,7 @@ export const Button = styled.button<ButtonProps>`
   gap: ${theme.spacing.sm};
   font-family: ${theme.typography.fontFamily.body};
   font-weight: ${theme.typography.fontWeight.medium};
-  letter-spacing: ${theme.typography.letterSpacing.wide};
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   border-radius: ${theme.borderRadius.sm};
   cursor: pointer;
   transition: all ${theme.transitions.normal};
@@ -114,8 +113,7 @@ export const ButtonLink = styled.a<ButtonProps>`
   gap: ${theme.spacing.sm};
   font-family: ${theme.typography.fontFamily.body};
   font-weight: ${theme.typography.fontWeight.medium};
-  letter-spacing: ${theme.typography.letterSpacing.wide};
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   border-radius: ${theme.borderRadius.sm};
   cursor: pointer;
   transition: all ${theme.transitions.normal};

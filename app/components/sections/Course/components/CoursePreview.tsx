@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Button } from "@/app/components/ui";
+import Link from "next/link";
+import { ButtonLink } from "@/app/components/ui";
 import { CheckIcon } from "@/app/images/icons";
 import { useTranslations } from "@/app/i18n";
 import { TELEGRAM_CHAT_URL } from "@/app/lib/socialLinks";
@@ -8,7 +9,6 @@ import {
   ImageGrid,
   ImageCard,
   ContentWrapper,
-  SectionLabel,
   Title,
   Subtitle,
   Description,
@@ -16,29 +16,18 @@ import {
   FeatureItem,
   FeatureIcon,
   ButtonWrapper,
-  CTAButton,
 } from "../styles";
 
-type CoursePreviewProps = {
-  isVisible: boolean;
-  isOpen: boolean;
-  onToggle: () => void;
-};
-
-export function CoursePreview({
-  isVisible,
-  isOpen,
-  onToggle,
-}: CoursePreviewProps) {
+export function CoursePreview() {
   const t = useTranslations();
 
   return (
     <>
-      <ImageWrapper $isVisible={isVisible}>
+      <ImageWrapper>
         <ImageGrid>
           <ImageCard>
             <Image
-              src="/images/course-logo.jpg"
+              src="/images/course-details2.jpg"
               alt={t.course.image1Alt}
               fill
               sizes="(max-width: 1024px) 50vw, 25vw"
@@ -55,8 +44,7 @@ export function CoursePreview({
         </ImageGrid>
       </ImageWrapper>
 
-      <ContentWrapper $isVisible={isVisible}>
-        <SectionLabel>{t.course.label}</SectionLabel>
+      <ContentWrapper>
         <Title>{t.course.title}</Title>
         <Subtitle>{t.course.subtitle}</Subtitle>
         <Description>{t.course.description}</Description>
@@ -73,16 +61,18 @@ export function CoursePreview({
         </FeaturesList>
 
         <ButtonWrapper>
-          <CTAButton
+          <ButtonLink
             href={TELEGRAM_CHAT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             $size="lg"
             $variant="primary"
           >
             {t.course.registerBtn}
-          </CTAButton>
-          <Button $variant="outline" $size="lg" onClick={onToggle}>
-            {isOpen ? t.course.details.closeBtn : t.course.detailsBtn}
-          </Button>
+          </ButtonLink>
+          <ButtonLink as={Link} href="/course" $variant="outline" $size="lg">
+            {t.course.detailsBtn}
+          </ButtonLink>
         </ButtonWrapper>
       </ContentWrapper>
     </>

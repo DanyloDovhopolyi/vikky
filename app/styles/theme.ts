@@ -1,44 +1,45 @@
 export const theme = {
   colors: {
     primary: {
-      main: "#5C2434",
-      light: "#7A3448",
-      dark: "#3D1823",
+      main: "#3D2B22",
+      light: "#5A4134",
+      dark: "#2A1D17",
       contrast: "#FFFFFF",
     },
     secondary: {
-      main: "#F5EDE4",
-      light: "#FAF8F5",
-      dark: "#E8DFD4",
-      contrast: "#2C1810",
+      main: "#E7DACA",
+      light: "#F3ECE2",
+      dark: "#D6C3AC",
+      contrast: "#2A1D17",
     },
     accent: {
-      main: "#C9A962",
-      light: "#D4B87A",
-      dark: "#B89B4F",
+      main: "#B5835A",
+      light: "#D3AA80",
+      dark: "#8E6340",
     },
     text: {
-      primary: "#2C1810",
-      secondary: "#5A4A42",
-      light: "#8B7B73",
+      primary: "#2A1D17",
+      secondary: "#6A5446",
+      light: "#9B8574",
       inverse: "#FFFFFF",
     },
     background: {
-      primary: "#FAF8F5",
-      secondary: "#F5EDE4",
-      tertiary: "#E8DFD4",
-      dark: "#5C2434",
+      primary: "#F3ECE2",
+      secondary: "#E7DACA",
+      tertiary: "#D6C3AC",
+      dark: "#3D2B22",
+      paper: "#FAF6F0",
     },
     white: "#FFFFFF",
     black: "#1A1A1A",
-    overlay: "rgba(92, 36, 52, 0.85)",
+    overlay: "rgba(61, 43, 34, 0.85)",
   },
 
   typography: {
     fontFamily: {
-      heading: "'Playfair Display', Georgia, serif",
-      body: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-      accent: "'Cormorant Garamond', Georgia, serif",
+      heading: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+      body: "var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+      accent: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
     },
     fontSize: {
       xs: "0.75rem", // 12px

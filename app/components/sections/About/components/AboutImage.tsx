@@ -1,16 +1,12 @@
 import Image from "next/image";
 import { useTranslations } from "@/app/i18n";
-import { ImageWrapper, MainImage, FloatingAccent } from "../styles";
+import { ImageWrapper, MainImage } from "../styles";
 
-type AboutImageProps = {
-  isVisible: boolean;
-};
-
-export function AboutImage({ isVisible }: AboutImageProps) {
+export function AboutImage() {
   const t = useTranslations();
 
   return (
-    <ImageWrapper $isVisible={isVisible}>
+    <ImageWrapper>
       <MainImage>
         <Image
           src="/images/family.jpg"
@@ -19,7 +15,6 @@ export function AboutImage({ isVisible }: AboutImageProps) {
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
       </MainImage>
-      <FloatingAccent />
     </ImageWrapper>
   );
 }

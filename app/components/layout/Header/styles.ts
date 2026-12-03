@@ -1,21 +1,49 @@
 import styled from "styled-components";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { theme } from "@/app/styles/theme";
-import { FlexRow } from "@/app/components/ui";
+import { FlexRow, ButtonLink } from "@/app/components/ui";
+import { stitch } from "@/app/components/sections/shared";
 
-export const HeaderWrapper = styled.header<{ $scrolled: boolean }>`
+export const HeaderWrapper = styled(motion.header)<{
+  $scrolled: boolean;
+  $menuOpen?: boolean;
+}>`
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: ${theme.zIndex.sticky};
+
+  /* while the mobile menu is open the header floats above it, see-through,
+     so the toggle (now a cross) stays where the visitor tapped */
+  ${({ $menuOpen }) =>
+    $menuOpen &&
+    `
+    @media (max-width: ${theme.breakpoints.lg}) {
+      z-index: ${theme.zIndex.mobileNav + 1};
+      background-color: transparent !important;
+      box-shadow: none !important;
+      pointer-events: none;
+
+      button {
+        pointer-events: auto;
+        color: ${theme.colors.white};
+      }
+
+      a {
+        visibility: hidden;
+      }
+    }
+  `}
   padding: ${({ $scrolled }) =>
       $scrolled ? theme.spacing.md : theme.spacing.lg}
     0;
   background-color: ${({ $scrolled }) =>
-    $scrolled ? theme.colors.white : "transparent"};
+    $scrolled ? theme.colors.background.primary : "transparent"};
   box-shadow: ${({ $scrolled }) => ($scrolled ? theme.shadows.md : "none")};
-  transition: all ${theme.transitions.normal};
+  transition: background-color ${theme.transitions.normal},
+    box-shadow ${theme.transitions.normal}, padding ${theme.transitions.normal};
 `;
 
 export const HeaderContainer = styled.div`
@@ -29,7 +57,7 @@ export const HeaderContainer = styled.div`
 
 export const Logo = styled(Link)<{ $scrolled: boolean }>`
   font-family: ${theme.typography.fontFamily.accent};
-  font-size: ${theme.typography.fontSize.xl};
+  font-size: ${theme.typography.fontSize["2xl"]};
   font-weight: ${theme.typography.fontWeight.semibold};
   font-style: italic;
   color: ${({ $scrolled }) =>
@@ -45,14 +73,14 @@ export const Logo = styled(Link)<{ $scrolled: boolean }>`
 export const Nav = styled.nav<{ $isOpen: boolean }>`
   display: flex;
   align-items: center;
-  gap: ${theme.spacing.xl};
+  gap: ${theme.spacing.lg};
 
   @media (max-width: ${theme.breakpoints.lg}) {
     display: none;
   }
 `;
 
-export const MobileNav = styled.nav<{ $isOpen: boolean }>`
+export const MobileNav = styled(motion.nav)`
   display: none;
 
   @media (max-width: ${theme.breakpoints.lg}) {
@@ -68,57 +96,48 @@ export const MobileNav = styled.nav<{ $isOpen: boolean }>`
     align-items: center;
     gap: ${theme.spacing.xl};
     background-color: ${theme.colors.primary.main};
-    transform: translateX(${({ $isOpen }) => ($isOpen ? "0" : "100%")});
-    transition: transform ${theme.transitions.normal};
     z-index: ${theme.zIndex.mobileNav};
   }
 `;
 
 export const NavLink = styled.a<{ $scrolled: boolean }>`
   font-family: ${theme.typography.fontFamily.body};
-  font-size: ${theme.typography.fontSize.sm};
-  font-weight: ${theme.typography.fontWeight.medium};
-  text-transform: uppercase;
-  letter-spacing: ${theme.typography.letterSpacing.wider};
+  font-size: ${theme.typography.fontSize.base};
+  font-weight: ${theme.typography.fontWeight.regular};
   color: ${({ $scrolled }) =>
     $scrolled ? theme.colors.text.primary : theme.colors.white};
   position: relative;
   padding: ${theme.spacing.xs} 0;
   transition: color ${theme.transitions.fast};
 
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: ${({ $scrolled }) =>
-      $scrolled ? theme.colors.primary.main : theme.colors.white};
-    transition: width ${theme.transitions.normal};
-  }
-
   &:hover {
     color: ${({ $scrolled }) =>
       $scrolled ? theme.colors.primary.main : theme.colors.secondary.main};
-
-    &::after {
-      width: 100%;
-    }
   }
 
   @media (max-width: ${theme.breakpoints.lg}) {
     color: ${theme.colors.white};
-    font-size: ${theme.typography.fontSize.lg};
+    font-family: ${theme.typography.fontFamily.accent};
+    font-size: ${theme.typography.fontSize["2xl"]};
     cursor: pointer;
     pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
-
-    &::after {
-      background-color: ${theme.colors.white};
-    }
   }
 `;
+
+/* brass stitch under the hovered or current link; glides between links */
+export const NavStitch = styled(motion.span)<{ $light?: boolean }>`
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: ${({ $light }) =>
+    stitch($light ? theme.colors.accent.light : theme.colors.accent.dark)};
+  pointer-events: none;
+`;
+
+export const MobileItem = styled(motion.div)``;
 
 export const HeaderActions = styled(FlexRow)`
   gap: ${theme.spacing.lg};
@@ -155,17 +174,14 @@ export const MobileMenuButton = styled(IconButton)`
   }
 `;
 
-export const Overlay = styled.div<{ $isOpen: boolean }>`
+export const Overlay = styled(motion.div)`
   display: none;
 
   @media (max-width: ${theme.breakpoints.lg}) {
     display: block;
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
-    visibility: ${({ $isOpen }) => ($isOpen ? "visible" : "hidden")};
-    transition: all ${theme.transitions.normal};
+    background-color: rgba(42, 29, 23, 0.55);
     z-index: ${theme.zIndex.overlay};
   }
 `;
@@ -201,4 +217,14 @@ export const SocialIcon = styled.a<{ $scrolled: boolean }>`
     width: 18px;
     height: 18px;
   }
+`;
+
+export const HeaderCta = styled(ButtonLink)`
+  @media (max-width: ${theme.breakpoints.lg}) {
+    display: none;
+  }
+`;
+
+export const MobileCta = styled(ButtonLink)`
+  margin-top: ${theme.spacing.md};
 `;

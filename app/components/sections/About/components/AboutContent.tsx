@@ -1,38 +1,41 @@
 import { useTranslations } from "@/app/i18n";
 import {
   ContentWrapper,
-  SectionLabel,
   Title,
   Description,
   DescParagraph,
+  MoreStory,
   Signature,
   SignatureText,
 } from "../styles";
 
-type AboutContentProps = {
-  isVisible: boolean;
-};
-
-export function AboutContent({ isVisible }: AboutContentProps) {
+export function AboutContent() {
   const t = useTranslations();
+  const a = t.about;
 
   return (
-    <ContentWrapper $isVisible={isVisible}>
-      <SectionLabel>{t.about.label}</SectionLabel>
-      <Title>{t.about.title}</Title>
+    <ContentWrapper>
+      <Title>{a.title}</Title>
 
       <Description>
-        <DescParagraph>{t.about.lead}</DescParagraph>
-        <DescParagraph>{t.about.p1}</DescParagraph>
-        <DescParagraph>{t.about.p2}</DescParagraph>
-        <DescParagraph>{t.about.p3}</DescParagraph>
-        <DescParagraph>{t.about.p4}</DescParagraph>
-        <DescParagraph>{t.about.p5}</DescParagraph>
-        <DescParagraph>{t.about.p6}</DescParagraph>
+        <DescParagraph>{a.lead}</DescParagraph>
+        <DescParagraph>{a.p1}</DescParagraph>
+        <DescParagraph>{a.p7}</DescParagraph>
       </Description>
 
+      <MoreStory>
+        <summary>{a.readMore}</summary>
+        <Description>
+          <DescParagraph>{a.p2}</DescParagraph>
+          <DescParagraph>{a.p3}</DescParagraph>
+          <DescParagraph>{a.p4}</DescParagraph>
+          <DescParagraph>{a.p5}</DescParagraph>
+          <DescParagraph>{a.p6}</DescParagraph>
+        </Description>
+      </MoreStory>
+
       <Signature>
-        <SignatureText>{t.about.signature}</SignatureText>
+        <SignatureText>{a.signature}</SignatureText>
       </Signature>
     </ContentWrapper>
   );

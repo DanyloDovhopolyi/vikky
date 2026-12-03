@@ -8,10 +8,35 @@ export const GlobalStyles = createGlobalStyle`
     padding: 0;
   }
 
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Surface tokens: dark sections override these (see darkSurface in sections/shared). */
+  :root {
+    --surface: ${theme.colors.background.primary};
+    --ink: ${theme.colors.text.primary};
+    --muted: ${theme.colors.text.secondary};
+    --rule: ${theme.colors.secondary.dark};
+    --price: ${theme.colors.primary.main};
   }
 
   body {
@@ -27,31 +52,20 @@ export const GlobalStyles = createGlobalStyle`
     font-family: ${theme.typography.fontFamily.heading};
     font-weight: ${theme.typography.fontWeight.semibold};
     line-height: ${theme.typography.lineHeight.tight};
-    color: ${theme.colors.text.primary};
+    letter-spacing: -0.005em;
+    color: var(--ink);
   }
 
   h1 {
-    font-size: ${theme.typography.fontSize["5xl"]};
-    
-    @media (max-width: ${theme.breakpoints.md}) {
-      font-size: ${theme.typography.fontSize["3xl"]};
-    }
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   }
 
   h2 {
-    font-size: ${theme.typography.fontSize["4xl"]};
-    
-    @media (max-width: ${theme.breakpoints.md}) {
-      font-size: ${theme.typography.fontSize["2xl"]};
-    }
+    font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
   }
 
   h3 {
-    font-size: ${theme.typography.fontSize["2xl"]};
-    
-    @media (max-width: ${theme.breakpoints.md}) {
-      font-size: ${theme.typography.fontSize.xl};
-    }
+    font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
   }
 
   p {
@@ -115,22 +129,4 @@ export const GlobalStyles = createGlobalStyle`
     outline: 2px solid ${theme.colors.primary.main};
     outline-offset: 2px;
   }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Stagger animation delays */
-  .stagger-1 { transition-delay: 0.1s; }
-  .stagger-2 { transition-delay: 0.2s; }
-  .stagger-3 { transition-delay: 0.3s; }
-  .stagger-4 { transition-delay: 0.4s; }
-  .stagger-5 { transition-delay: 0.5s; }
 `;

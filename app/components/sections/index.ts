@@ -1,5 +1,9 @@
 export { default as Hero } from "./Hero";
 export { default as About } from "./About";
-export { default as Philosophy } from "./Philosophy";
 export { default as Course } from "./Course";
 export { default as Instagram } from "./Instagram";
+export { default as Services } from "./Services";
+export { default as Prices } from "./Prices";
+export { default as Works } from "./Works";
+export { default as Faq } from "./Faq";
+export { default as Contacts } from "./Contacts";

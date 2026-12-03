@@ -1,29 +1,30 @@
 "use client";
 
-import { GlobalStyles } from "./styles/GlobalStyles";
-import { Header, Footer } from "./components/layout";
+import { PageShell } from "./components/layout";
 import {
   Hero,
   About,
-  Philosophy,
   Course,
   Instagram,
+  Services,
+  Prices,
+  Works,
+  Faq,
+  Contacts,
 } from "./components/sections";
 
 export default function Home() {
   return (
-    <>
-      <GlobalStyles />
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Philosophy />
-        {/* <Collections /> */}
-        <Course />
-        <Instagram />
-      </main>
-      <Footer />
-    </>
+    <PageShell>
+      <Hero />
+      <Services />
+      <Course />
+      <Prices />
+      <Works />
+      <About />
+      <Faq />
+      <Instagram />
+      <Contacts />
+    </PageShell>
   );
 }
