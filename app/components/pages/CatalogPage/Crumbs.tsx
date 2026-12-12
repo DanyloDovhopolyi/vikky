@@ -1,0 +1,54 @@
+"use client";
+
+import Link from "next/link";
+import styled from "styled-components";
+import { theme } from "@/app/styles/theme";
+
+const Nav = styled.nav`
+  margin-bottom: ${theme.spacing.xl};
+  font-size: ${theme.typography.fontSize.sm};
+  color: ${theme.colors.text.secondary};
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ${theme.spacing.sm};
+  }
+
+  li + li::before {
+    content: "/";
+    margin-right: ${theme.spacing.sm};
+    color: ${theme.colors.text.light};
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    color: ${theme.colors.primary.main};
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+`;
+
+export type Crumb = { label: string; href?: string };
+
+/** Breadcrumb trail for the catalogue: Головна / Каталог / Категорія / Товар. */
+export default function Crumbs({ items }: { items: Crumb[] }) {
+  const all: Crumb[] = [{ label: "Головна", href: "/" }, ...items];
+
+  return (
+    <Nav aria-label="Навігація по сайту">
+      <ol>
+        {all.map((c, i) => (
+          <li key={c.label} aria-current={i === all.length - 1 ? "page" : undefined}>
+            {c.href && i < all.length - 1 ? (
+              <Link href={c.href}>{c.label}</Link>
+            ) : (
+              c.label
+            )}
+          </li>
+        ))}
+      </ol>
+    </Nav>
+  );
+}
