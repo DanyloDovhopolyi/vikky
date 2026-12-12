@@ -12,4 +12,4 @@ export const TELEGRAM_CHAT_URL = "https://t.me/+380998466361";
 export const PHONE_TEL = "tel:+380998466361";
 
 // Public address of the site. Replace with the own domain once it is connected.
-export const SITE_URL = "https://vikky-doch.vercel.app";
+export const SITE_URL = "https://vikkydoch.com";

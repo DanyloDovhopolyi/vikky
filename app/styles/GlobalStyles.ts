@@ -12,22 +12,28 @@ export const GlobalStyles = createGlobalStyle`
     scroll-margin-top: 80px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *, *::before, *::after {
-      transition-duration: 0.01ms !important;
-      transition-delay: 0s !important;
-      animation-duration: 0.01ms !important;
-    }
-  }
-
+  /* Motion components honour reduced motion through <MotionConfig
+     reducedMotion="user"> in PageShell; here only smooth scrolling is
+     switched off. Colour/opacity transitions are not motion, so they stay. */
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* <main> is focused programmatically by the skip link; no ring needed. */
+  main:focus {
+    outline: none;
   }
 
   /* Surface tokens: dark sections override these (see darkSurface in sections/shared). */

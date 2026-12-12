@@ -23,6 +23,24 @@ export function breadcrumbJsonLd(name: string, path: string) {
   };
 }
 
+/**
+ * FAQPage markup for Google rich results and AI answers. Entries that still
+ * hold a `{{placeholder}}` are left out so unfinished copy is never published.
+ */
+export function faqJsonLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items
+      .filter((item) => !item.a.includes("{{") && !item.q.includes("{{"))
+      .map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+  };
+}
+
 export function JsonLd({ data }: { data: object }) {
   return (
     <script

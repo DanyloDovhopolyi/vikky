@@ -10,10 +10,9 @@ type NavLink = {
 type NavigationProps = {
   links: NavLink[];
   scrolled: boolean;
-  onNavClick: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
 };
 
-export function Navigation({ links, scrolled, onNavClick }: NavigationProps) {
+export function Navigation({ links, scrolled }: NavigationProps) {
   const pathname = usePathname();
   const [hovered, setHovered] = useState<string | null>(null);
   // The stitch rests under the current page and follows the pointer or focus.
@@ -31,7 +30,6 @@ export function Navigation({ links, scrolled, onNavClick }: NavigationProps) {
           href={link.href}
           aria-current={link.href === pathname ? "page" : undefined}
           $scrolled={scrolled}
-          onClick={(e) => onNavClick(e, link.href)}
           onMouseEnter={() => setHovered(link.href)}
           onFocus={() => setHovered(link.href)}
           onBlur={() => setHovered(null)}

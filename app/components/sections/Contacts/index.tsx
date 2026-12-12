@@ -46,7 +46,7 @@ const Line = styled.a`
   display: flex;
   align-items: center;
   gap: ${theme.spacing.sm};
-  padding: ${theme.spacing.xs} 0;
+  min-height: 44px;
   color: var(--ink);
   overflow-wrap: anywhere;
 

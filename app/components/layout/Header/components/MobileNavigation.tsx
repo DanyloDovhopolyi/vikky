@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, stagger, type Variants } from "motion/react";
 import {
@@ -19,9 +19,12 @@ type MobileNavigationProps = {
   links: NavLinkType[];
   isOpen: boolean;
   onClose: () => void;
-  onNavClick: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
   cta: { href: string; label: string };
+  label: string;
 };
+
+// Parts of the page that must not be reachable while the menu covers them.
+const BACKGROUND = "main, footer, [data-mobile-contact-bar]";
 
 const panel: Variants = {
   closed: {
@@ -52,16 +55,36 @@ export function MobileNavigation({
   links,
   isOpen,
   onClose,
-  onNavClick,
   cta,
+  label,
 }: MobileNavigationProps) {
   const pathname = usePathname();
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    // Skip anything already inert (e.g. the hidden contact bar) so closing the
+    // menu never makes it interactive by mistake.
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>(BACKGROUND)
+    ).filter((el) => !el.hasAttribute("inert"));
+    background.forEach((el) => el.setAttribute("inert", ""));
+
+    // Move focus into the menu once the panel has mounted.
+    const frame = requestAnimationFrame(() =>
+      panelRef.current?.querySelector<HTMLElement>("a")?.focus()
+    );
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKey);
+      background.forEach((el) => el.removeAttribute("inert"));
+      // Hand focus back to the toggle (or wherever it was) when the menu closes.
+      if (opener && document.contains(opener)) opener.focus();
+    };
   }, [isOpen, onClose]);
 
   return (
@@ -80,6 +103,8 @@ export function MobileNavigation({
         <MobileNav
           key="panel"
           id="mobile-nav"
+          ref={panelRef}
+          aria-label={label}
           variants={panel}
           initial="closed"
           animate="open"
@@ -91,7 +116,7 @@ export function MobileNavigation({
                 href={link.href}
                 aria-current={link.href === pathname ? "page" : undefined}
                 $scrolled={false}
-                onClick={(e) => onNavClick(e, link.href)}
+                onClick={onClose}
               >
                 {link.label}
                 {link.href === pathname && <NavStitch $light aria-hidden="true" />}

@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { theme } from "@/app/styles/theme";
+import { theme, transition } from "@/app/styles/theme";
 
 export const Card = styled.div<{
   $padding?: string;
@@ -12,7 +12,7 @@ export const Card = styled.div<{
   border-radius: ${theme.borderRadius.lg};
   padding: ${({ $padding }) => $padding || theme.spacing.xl};
   box-shadow: ${theme.shadows.sm};
-  transition: all ${theme.transitions.normal};
+  transition: ${transition(["transform", "box-shadow"])};
 
   ${({ $hover }) =>
     $hover &&
@@ -67,7 +67,7 @@ export const ProductCard = styled.article`
   background-color: ${theme.colors.white};
   border-radius: ${theme.borderRadius.lg};
   overflow: hidden;
-  transition: all ${theme.transitions.normal};
+  transition: ${transition(["transform", "box-shadow"])};
   cursor: pointer;
 
   &:hover {

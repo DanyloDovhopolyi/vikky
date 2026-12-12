@@ -94,6 +94,19 @@ const localBusinessJsonLd = {
       closes: "17:00",
     },
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Пошиття одягу на замовлення",
+    itemListElement: uk.services.items.map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: item.title,
+        description: item.description,
+        areaServed: "Кропивницький",
+      },
+    })),
+  },
   knowsAbout: [
     "Пошиття одягу на замовлення",
     "Підгонка та ремонт одягу",
@@ -118,6 +131,7 @@ export default function RootLayout({
   return (
     <html
       lang="uk"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${cormorant.variable}`}
     >
       <body>

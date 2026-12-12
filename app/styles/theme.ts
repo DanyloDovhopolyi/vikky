@@ -138,3 +138,9 @@ export const theme = {
 } as const;
 
 export type Theme = typeof theme;
+
+/** Builds an explicit transition list (never `transition: all`). */
+export const transition = (
+  properties: string[],
+  speed: string = theme.transitions.normal
+) => properties.map((p) => `${p} ${speed}`).join(", ");

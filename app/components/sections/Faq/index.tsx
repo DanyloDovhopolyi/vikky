@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { theme } from "@/app/styles/theme";
 import { Container, Section } from "@/app/components/ui";
 import { useTranslations } from "@/app/i18n";
+import { JsonLd, faqJsonLd } from "@/app/lib/jsonLd";
 import { Split, Aside, SectionTitle } from "../shared";
 
 const FaqSection = styled(Section)`
@@ -96,7 +97,6 @@ function FaqItem({ q, a }: { q: string; a: string }) {
       </h3>
       <Answer
         id={id}
-        role="region"
         inert={!open}
         initial={false}
         animate={open ? "open" : "closed"}
@@ -130,6 +130,7 @@ export default function Faq() {
 
   return (
     <FaqSection id="faq">
+      <JsonLd data={faqJsonLd(t.faq.items)} />
       <Container>
         <Split>
           <Aside>

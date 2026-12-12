@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import Link from "next/link";
-import { theme } from "@/app/styles/theme";
+import { theme, transition } from "@/app/styles/theme";
 import { FlexRow } from "@/app/components/ui";
 
 export const FooterWrapper = styled.footer`
@@ -74,14 +74,15 @@ export const FooterTitle = styled.h4`
 export const FooterLinks = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: ${theme.spacing.sm};
 `;
 
 export const FooterLink = styled.li`
   a {
+    display: inline-block;
+    padding: 0.6rem 0;
     font-size: ${theme.typography.fontSize.sm};
     color: rgba(255, 255, 255, 0.7);
-    transition: all ${theme.transitions.fast};
+    transition: ${transition(["color", "padding-left"], theme.transitions.fast)};
 
     &:hover {
       color: ${theme.colors.white};
@@ -141,12 +142,12 @@ export const SocialLink = styled.a`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: ${theme.borderRadius.full};
   color: ${theme.colors.white};
-  transition: all ${theme.transitions.fast};
+  transition: ${transition(["background-color", "color", "transform"], theme.transitions.fast)};
 
   &:hover {
     background-color: ${theme.colors.white};

@@ -54,6 +54,7 @@ export default function MobileContactBar() {
 
   return (
     <Bar
+      data-mobile-contact-bar=""
       inert={!shown}
       initial={false}
       animate={{ y: shown ? 0 : "110%" }}

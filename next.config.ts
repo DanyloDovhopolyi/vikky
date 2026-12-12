@@ -5,25 +5,7 @@ const nextConfig: NextConfig = {
     styledComponents: true,
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "source.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "**.cdninstagram.com",
-      },
-      {
-        protocol: "https",
-        hostname: "scontent.cdninstagram.com",
-      },
-    ],
-    // Enable placeholder blur for local images
+    // All images are local (public/images), so no remote hosts are allowed.
     formats: ["image/avif", "image/webp"],
   },
 };

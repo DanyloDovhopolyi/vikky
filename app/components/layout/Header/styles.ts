@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { theme } from "@/app/styles/theme";
+import { theme, transition } from "@/app/styles/theme";
 import { FlexRow, ButtonLink } from "@/app/components/ui";
 import { stitch } from "@/app/components/sections/shared";
 
@@ -100,7 +100,7 @@ export const MobileNav = styled(motion.nav)`
   }
 `;
 
-export const NavLink = styled.a<{ $scrolled: boolean }>`
+export const NavLink = styled(Link)<{ $scrolled: boolean }>`
   font-family: ${theme.typography.fontFamily.body};
   font-size: ${theme.typography.fontSize.base};
   font-weight: ${theme.typography.fontWeight.regular};
@@ -147,12 +147,12 @@ export const IconButton = styled.button<{ $scrolled: boolean }>`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: ${theme.borderRadius.full};
   color: ${({ $scrolled }) =>
     $scrolled ? theme.colors.text.primary : theme.colors.white};
-  transition: all ${theme.transitions.fast};
+  transition: ${transition(["background-color", "color"], theme.transitions.fast)};
 
   &:hover {
     background-color: ${({ $scrolled }) =>
@@ -205,7 +205,7 @@ export const SocialIcon = styled.a<{ $scrolled: boolean }>`
   border-radius: ${theme.borderRadius.full};
   color: ${({ $scrolled }) =>
     $scrolled ? theme.colors.text.secondary : theme.colors.white};
-  transition: all ${theme.transitions.fast};
+  transition: ${transition(["color", "transform"], theme.transitions.fast)};
 
   &:hover {
     color: ${({ $scrolled }) =>

@@ -1,7 +1,7 @@
 "use client";
 
 import styled, { css } from "styled-components";
-import { theme } from "@/app/styles/theme";
+import { theme, transition } from "@/app/styles/theme";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -87,7 +87,7 @@ export const Button = styled.button<ButtonProps>`
   letter-spacing: 0.01em;
   border-radius: ${theme.borderRadius.sm};
   cursor: pointer;
-  transition: all ${theme.transitions.normal};
+  transition: ${transition(["background-color", "color", "border-color", "transform", "box-shadow"])};
   white-space: nowrap;
   width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "auto")};
 
@@ -116,7 +116,7 @@ export const ButtonLink = styled.a<ButtonProps>`
   letter-spacing: 0.01em;
   border-radius: ${theme.borderRadius.sm};
   cursor: pointer;
-  transition: all ${theme.transitions.normal};
+  transition: ${transition(["background-color", "color", "border-color", "transform", "box-shadow"])};
   text-decoration: none;
   white-space: nowrap;
   width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "auto")};
