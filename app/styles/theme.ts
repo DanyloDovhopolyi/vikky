@@ -1,45 +1,55 @@
 export const theme = {
   colors: {
+    /** Brand palette. Studio look (2026-12-13): cream page = photo background, chocolate for text and buttons, rose only for tiny marks. */
+    brand: {
+      chocolate: "#3B2418",
+      rose: "#B98A84",
+      powder: "#E3CDB8",
+      milk: "#F1E6DA",
+      cream: "#FAF6F1",
+      ink: "#2A1B14",
+    },
     primary: {
-      main: "#3D2B22",
-      light: "#5A4134",
-      dark: "#2A1D17",
-      contrast: "#FFFFFF",
+      main: "#3B2418",
+      light: "#5A3A2A",
+      dark: "#2A1B14",
+      contrast: "#FAF6F1",
     },
     secondary: {
-      main: "#E7DACA",
-      light: "#F3ECE2",
-      dark: "#D6C3AC",
-      contrast: "#2A1D17",
+      main: "#E3CDB8",
+      light: "#F1E6DA",
+      dark: "#D2B79E",
+      contrast: "#2A1B14",
     },
     accent: {
-      main: "#B5835A",
-      light: "#D3AA80",
-      dark: "#8E6340",
+      main: "#B98A84",
+      light: "#D9BDB8",
+      dark: "#86564F",
     },
     text: {
-      primary: "#2A1D17",
-      secondary: "#6A5446",
-      light: "#9B8574",
-      inverse: "#FFFFFF",
+      primary: "#2A1B14",
+      secondary: "#5E4636",
+      light: "#6F5848",
+      inverse: "#FAF6F1",
     },
     background: {
-      primary: "#F3ECE2",
-      secondary: "#E7DACA",
-      tertiary: "#D6C3AC",
-      dark: "#3D2B22",
-      paper: "#FAF6F0",
+      primary: "#FAF6F1",
+      secondary: "#F1E6DA",
+      tertiary: "#E3CDB8",
+      dark: "#3B2418",
+      paper: "#F1E6DA",
     },
-    white: "#FFFFFF",
-    black: "#1A1A1A",
-    overlay: "rgba(61, 43, 34, 0.85)",
+    white: "#FAF6F1",
+    black: "#2A1B14",
+    overlay: "rgba(42, 27, 20, 0.55)",
   },
 
   typography: {
     fontFamily: {
-      heading: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-      body: "var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-      accent: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+      heading: "var(--font-sans), 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif",
+      body: "var(--font-sans), 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif",
+      /** Wordmark only. */
+      accent: "var(--font-playfair), 'Playfair Display', Georgia, serif",
     },
     fontSize: {
       xs: "0.75rem", // 12px
@@ -91,19 +101,20 @@ export const theme = {
 
   borderRadius: {
     none: "0",
-    sm: "0.25rem",
-    md: "0.5rem",
+    sm: "0",
+    md: "0",
     lg: "1rem",
     xl: "1.5rem",
     full: "9999px",
   },
 
+  /* Flat design: no shadows. Kept as tokens so old components still compile. */
   shadows: {
-    sm: "0 1px 2px rgba(44, 24, 16, 0.05)",
-    md: "0 4px 6px rgba(44, 24, 16, 0.07)",
-    lg: "0 10px 15px rgba(44, 24, 16, 0.1)",
-    xl: "0 20px 25px rgba(44, 24, 16, 0.12)",
-    inner: "inset 0 2px 4px rgba(44, 24, 16, 0.06)",
+    sm: "none",
+    md: "none",
+    lg: "none",
+    xl: "none",
+    inner: "none",
   },
 
   transitions: {
@@ -125,6 +136,13 @@ export const theme = {
   container: {
     maxWidth: "1280px",
     padding: "1rem",
+  },
+
+  /** Minimum touch target and control heights (mobile-first spec). */
+  touch: {
+    min: "48px",
+    control: "52px",
+    bar: "56px",
   },
 
   zIndex: {

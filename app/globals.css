@@ -1,6 +1,6 @@
 /*
  * Intentionally almost empty. The reset, typography, focus ring and theme
  * tokens live in styles/GlobalStyles.ts (single source of truth). Font CSS
- * variables (--font-inter, --font-cormorant) are provided by next/font in
+ * variables (--font-sans, --font-playfair) are provided by next/font in
  * layout.tsx; redefining them here would override the self-hosted fonts.
  */

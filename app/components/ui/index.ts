@@ -35,3 +35,8 @@ export {
   GalleryImage,
   NextImage,
 } from "./Image";
+export { PageFrame, PageTitle, Lede, SegmentNav } from "./Page";
+export { default as SizeChips } from "./SizeChips";
+export { default as DeliveryNote } from "./DeliveryNote";
+export { default as ModeSwitch } from "./ModeSwitch";
+export { default as MeasureFields } from "./MeasureFields";

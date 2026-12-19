@@ -8,8 +8,8 @@ export const GlobalStyles = createGlobalStyle`
     padding: 0;
   }
 
-  section[id] {
-    scroll-margin-top: 80px;
+  section[id], [id] {
+    scroll-margin-top: calc(var(--header-h) + 16px);
   }
 
   /* Motion components honour reduced motion through <MotionConfig
@@ -31,6 +31,15 @@ export const GlobalStyles = createGlobalStyle`
     -webkit-tap-highlight-color: transparent;
   }
 
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* <main> is focused programmatically by the skip link; no ring needed. */
   main:focus {
     outline: none;
@@ -38,6 +47,7 @@ export const GlobalStyles = createGlobalStyle`
 
   /* Surface tokens: dark sections override these (see darkSurface in sections/shared). */
   :root {
+    --header-h: 60px;
     --surface: ${theme.colors.background.primary};
     --ink: ${theme.colors.text.primary};
     --muted: ${theme.colors.text.secondary};
@@ -48,7 +58,7 @@ export const GlobalStyles = createGlobalStyle`
   body {
     font-family: ${theme.typography.fontFamily.body};
     font-size: ${theme.typography.fontSize.base};
-    line-height: ${theme.typography.lineHeight.normal};
+    line-height: ${theme.typography.lineHeight.relaxed};
     color: ${theme.colors.text.primary};
     background-color: ${theme.colors.background.primary};
     overflow-x: hidden;
@@ -56,22 +66,30 @@ export const GlobalStyles = createGlobalStyle`
 
   h1, h2, h3, h4, h5, h6 {
     font-family: ${theme.typography.fontFamily.heading};
-    font-weight: ${theme.typography.fontWeight.semibold};
-    line-height: ${theme.typography.lineHeight.tight};
-    letter-spacing: -0.005em;
+    font-weight: ${theme.typography.fontWeight.medium};
+  }
+
+  /* Page and section titles: thin capitals, like an atelier label. */
+  h1, h2 {
+    font-weight: ${theme.typography.fontWeight.regular};
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: ${theme.typography.lineHeight.snug};
     color: var(--ink);
+    text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+    font-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem);
+    line-height: ${theme.typography.lineHeight.tight};
   }
 
   h2 {
-    font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+    font-size: clamp(1.375rem, 1.2rem + 1vw, 2rem);
   }
 
   h3 {
-    font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   }
 
   p {
@@ -114,21 +132,8 @@ export const GlobalStyles = createGlobalStyle`
     color: ${theme.colors.white};
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: ${theme.colors.secondary.main};
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: ${theme.colors.primary.light};
-    border-radius: ${theme.borderRadius.full};
-    
-    &:hover {
-      background: ${theme.colors.primary.main};
-    }
+  html {
+    scrollbar-color: ${theme.colors.secondary.dark} ${theme.colors.background.primary};
   }
 
   :focus-visible {
