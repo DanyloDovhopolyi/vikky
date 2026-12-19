@@ -1,114 +1,175 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
-import { useMotionValueEvent, useScroll } from "motion/react";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import styled, { css } from "styled-components";
+import { AnimatePresence, motion } from "motion/react";
 import { theme } from "@/app/styles/theme";
-import { useTranslations } from "@/app/i18n";
-import { TELEGRAM_CHAT_URL } from "@/app/lib/socialLinks";
-import {
-  HeaderWrapper,
-  HeaderContainer,
-  HeaderActions,
-  HeaderCta,
-} from "./styles";
-import {
-  HeaderLogo,
-  Navigation,
-  MobileNavigation,
-  HeaderSocial,
-  MobileMenuToggle,
-} from "./components";
+import { useCartCount } from "@/app/lib/cart";
+import { useScrolledPast } from "@/app/lib/useScrolledPast";
+import MenuSheet from "../MenuSheet";
 
-export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [tucked, setTucked] = useState(false);
-  // Keyboard focus inside the header keeps it on screen (focus must stay visible).
-  const [focusInside, setFocusInside] = useState(false);
-  const { scrollY } = useScroll();
-  const t = useTranslations();
-  const navLinks = useMemo(
-    () => [
-      { href: "/#services", label: t.nav.services },
-      { href: "/course", label: t.nav.courses },
-      { href: "/prices", label: t.nav.prices },
-      { href: "/#works", label: t.nav.works },
-      { href: "/#about", label: t.nav.about },
-      { href: "/#contacts", label: t.nav.contacts },
-    ],
-    [t.nav]
+const Bar = styled.header<{ $overHero: boolean }>`
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: ${theme.zIndex.sticky};
+  /* viewport-fit=cover: keep clear of the notch in landscape and of the
+     status bar where a browser draws the page under it. */
+  height: calc(var(--header-h) + env(safe-area-inset-top));
+  display: grid;
+  grid-template-columns: ${theme.touch.min} 1fr ${theme.touch.min};
+  align-items: center;
+  padding: env(safe-area-inset-top) max(${theme.spacing.sm}, env(safe-area-inset-right)) 0
+    max(${theme.spacing.sm}, env(safe-area-inset-left));
+  transition:
+    background-color ${theme.transitions.normal},
+    border-color ${theme.transitions.normal},
+    color ${theme.transitions.normal};
+
+  ${({ $overHero }) =>
+    $overHero
+      ? css`
+          color: ${theme.colors.brand.cream};
+          background-color: transparent;
+          border-bottom: 1px solid transparent;
+        `
+      : css`
+          color: ${theme.colors.brand.chocolate};
+          background-color: ${theme.colors.brand.cream};
+          border-bottom: 1px solid ${theme.colors.brand.powder};
+        `}
+`;
+
+const IconButton = styled.button`
+  position: relative;
+  width: ${theme.touch.min};
+  height: ${theme.touch.min};
+  display: grid;
+  place-items: center;
+  color: inherit;
+  border-radius: ${theme.borderRadius.sm};
+
+  &:hover {
+    color: inherit;
+  }
+`;
+
+const Wordmark = styled(Link)`
+  justify-self: center;
+  padding: ${theme.spacing.sm} ${theme.spacing.md};
+  font-family: ${theme.typography.fontFamily.accent};
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: inherit;
+
+  &:hover {
+    color: inherit;
+  }
+`;
+
+const Badge = styled(motion.span)`
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  color: ${theme.colors.brand.cream};
+  background-color: ${theme.colors.brand.rose};
+  border-radius: ${theme.borderRadius.full};
+`;
+
+/* Burger drawn as two hairlines of unequal length, like a tailor's chalk mark. */
+function BurgerIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 8h18M3 16h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
   );
+}
 
-  // Tuck the header away while reading down the page, bring it back as soon
-  // as the visitor scrolls up — they are probably looking for the menu.
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const delta = y - (scrollY.getPrevious() ?? 0);
-    setScrolled(y > 50);
-    if (y < 120) setTucked(false);
-    else if (delta > 6) setTucked(true);
-    else if (delta < -6) setTucked(false);
-  });
+function BagIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 8h14l-1 12H6L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
-  const closeMenu = useCallback(() => {
-    setMenuOpen(false);
-  }, []);
+/**
+ * Burger · wordmark · cart. Transparent over the home hero, cream elsewhere.
+ * The menu itself is a native modal <dialog> (MenuSheet).
+ */
+export default function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const count = useCartCount();
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const toggleMenu = useCallback(() => {
-    setMenuOpen((prev) => !prev);
-  }, []);
+  const pastHero = useScrolledPast(1, 80);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  const overHero = isHome && !pastHero;
 
   return (
     <>
-      <HeaderWrapper
-        $scrolled={scrolled}
-        $menuOpen={menuOpen}
-        initial={false}
-        animate={{ y: tucked && !menuOpen && !focusInside ? "-100%" : 0 }}
-        transition={{ type: "spring", bounce: 0, visualDuration: 0.3 }}
-        onFocus={(e) => setFocusInside(e.target.matches(":focus-visible"))}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null))
-            setFocusInside(false);
-        }}
-      >
-        <HeaderContainer>
-          <HeaderLogo scrolled />
+      <Bar $overHero={overHero}>
+        <IconButton
+          type="button"
+          aria-label="Меню"
+          aria-expanded={menuOpen}
+          aria-controls="menu-sheet"
+          onClick={() => {
+            menuRef.current?.showModal();
+            setMenuOpen(true);
+          }}
+        >
+          <BurgerIcon />
+        </IconButton>
 
-          <Navigation links={navLinks} scrolled />
+        <Wordmark href="/" aria-label="Vikky Doch, на головну">
+          Vikky Doch
+        </Wordmark>
 
-          <HeaderActions $gap={theme.spacing.md}>
-            <HeaderSocial scrolled />
-            <HeaderCta
-              href={TELEGRAM_CHAT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              $size="sm"
-            >
-              {t.nav.cta}
-            </HeaderCta>
-            <MobileMenuToggle
-              scrolled
-              isOpen={menuOpen}
-              onToggle={toggleMenu}
-            />
-          </HeaderActions>
-        </HeaderContainer>
-      </HeaderWrapper>
+        <IconButton
+          as={Link}
+          href="/cart"
+          aria-label={count ? `Кошик, товарів: ${count}` : "Кошик, порожній"}
+        >
+          <BagIcon />
+          <AnimatePresence initial={false}>
+            {count > 0 && (
+              <Badge
+                key={count}
+                aria-hidden="true"
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.6, opacity: 0 }}
+                transition={{ type: "spring", bounce: 0.35, visualDuration: 0.25 }}
+              >
+                {count}
+              </Badge>
+            )}
+          </AnimatePresence>
+        </IconButton>
+      </Bar>
 
-      <MobileNavigation
-        links={navLinks}
-        isOpen={menuOpen}
-        onClose={closeMenu}
-        label={t.nav.menuLabel}
-        cta={{ href: TELEGRAM_CHAT_URL, label: t.nav.cta }}
+      <MenuSheet
+        ref={menuRef}
+        currentPath={pathname}
+        onClose={() => setMenuOpen(false)}
       />
     </>
   );
