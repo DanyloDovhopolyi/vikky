@@ -5,28 +5,36 @@ import styled from "styled-components";
 import { theme } from "@/app/styles/theme";
 
 const Nav = styled.nav`
-  margin-bottom: ${theme.spacing.xl};
-  font-size: ${theme.typography.fontSize.sm};
+  margin-bottom: ${theme.spacing.md};
+  font-size: 1rem;
   color: ${theme.colors.text.secondary};
 
   ol {
     display: flex;
     flex-wrap: wrap;
-    gap: ${theme.spacing.sm};
+    column-gap: ${theme.spacing.sm};
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    min-height: ${theme.touch.min};
   }
 
   li + li::before {
     content: "/";
     margin-right: ${theme.spacing.sm};
-    color: ${theme.colors.text.light};
+    color: ${theme.colors.brand.rose};
   }
 
   a {
-    display: inline-block;
-    padding: 0.5rem 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: ${theme.touch.min};
     color: ${theme.colors.primary.main};
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: ${theme.colors.brand.rose};
+    text-underline-offset: 4px;
   }
 `;
 
