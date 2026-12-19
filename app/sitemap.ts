@@ -9,5 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/course`, priority: 0.9 },
     { url: `${SITE_URL}/prices`, priority: 0.9 },
     { url: `${SITE_URL}/sizes`, priority: 0.6 },
+    { url: `${SITE_URL}/delivery`, priority: 0.6 },
   ];
 }

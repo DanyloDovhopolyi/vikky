@@ -1,156 +1,242 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import styled from "styled-components";
 import { theme } from "@/app/styles/theme";
-import { Container, Section, ButtonLink } from "@/app/components/ui";
-import { Breadcrumbs } from "@/app/components/layout";
-import { Contacts } from "@/app/components/sections";
-import {
-  Split,
-  Aside,
-  PageTitle,
-  SectionSubtitle,
-} from "@/app/components/sections/shared";
+import { PageFrame, PageTitle, Lede, SizeChips } from "@/app/components/ui";
+import MeasureForm, { MEASURES, type MeasureId } from "./MeasureForm";
+import Crumbs from "../CatalogPage/Crumbs";
 import { useTranslations } from "@/app/i18n";
 import { TELEGRAM_CHAT_URL } from "@/app/lib/socialLinks";
 
-const SizesSection = styled(Section)`
-  background-color: ${theme.colors.background.primary};
-  padding-top: 128px;
-
-  @media (max-width: ${theme.breakpoints.md}) {
-    padding-top: 104px;
-  }
-`;
-
-const PricesLink = styled.p`
+/* Table scrolls sideways on narrow screens with the size column pinned. */
+const TableWrap = styled.div`
   margin-top: ${theme.spacing.lg};
-
-  a {
-    color: ${theme.colors.primary.main};
-    font-weight: ${theme.typography.fontWeight.medium};
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-`;
-
-const TableScroll = styled.div`
   overflow-x: auto;
-  border-top: 1px solid ${theme.colors.primary.main};
+  border-top: 1px solid ${theme.colors.brand.chocolate};
+
+  &:focus-visible {
+    outline: 2px solid ${theme.colors.brand.chocolate};
+    outline-offset: 2px;
+  }
 `;
 
 const Table = styled.table`
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-variant-numeric: tabular-nums;
+
+  caption {
+    padding: ${theme.spacing.md} 0 ${theme.spacing.sm};
+    text-align: left;
+    font-family: ${theme.typography.fontFamily.heading};
+    font-size: 1.25rem;
+  }
 
   th,
   td {
-    padding: ${theme.spacing.md};
+    padding: ${theme.spacing.sm} ${theme.spacing.sm};
     text-align: left;
     white-space: nowrap;
-    border-bottom: 1px solid ${theme.colors.secondary.dark};
+    border-bottom: 1px solid ${theme.colors.brand.powder};
   }
 
-  th {
-    font-size: ${theme.typography.fontSize.sm};
-    font-weight: ${theme.typography.fontWeight.medium};
+  thead th {
+    font-weight: 500;
     color: ${theme.colors.text.secondary};
   }
 
-  td {
-    font-size: ${theme.typography.fontSize.md};
-    color: var(--ink);
+  tbody th {
+    position: sticky;
+    left: 0;
+    padding-left: 0;
+    font-weight: 500;
+    color: ${theme.colors.brand.chocolate};
+    background-color: ${theme.colors.brand.cream};
   }
 
-  th:first-child,
-  td:first-child {
+  thead th:first-child {
     padding-left: 0;
   }
 
-  td:first-child {
-    font-family: ${theme.typography.fontFamily.accent};
-    font-size: ${theme.typography.fontSize.xl};
-    font-style: italic;
-    font-weight: ${theme.typography.fontWeight.semibold};
-    color: ${theme.colors.primary.main};
+  /* Active measurement column and the chosen size row. */
+  [data-col] {
+    background-color: ${theme.colors.brand.milk};
   }
 
-  tbody tr:hover {
-    background-color: ${theme.colors.background.secondary};
+  thead [data-col] {
+    color: ${theme.colors.brand.chocolate};
   }
 
-  @media (max-width: ${theme.breakpoints.sm}) {
-    th,
-    td {
-      padding: ${theme.spacing.sm} ${theme.spacing.md};
-    }
+  tr[data-row] th,
+  tr[data-row] td {
+    font-weight: 600;
+    color: ${theme.colors.brand.chocolate};
+    border-bottom-color: ${theme.colors.brand.chocolate};
   }
 `;
 
-const Note = styled.p`
+const Small = styled.p`
   margin-top: ${theme.spacing.md};
-  font-size: ${theme.typography.fontSize.sm};
   color: ${theme.colors.text.secondary};
 `;
 
+const Measure = styled.section`
+  margin-top: ${theme.spacing["2xl"]};
+
+  h2 {
+    margin-bottom: ${theme.spacing.md};
+  }
+`;
+
+const Pick = styled.fieldset`
+  border: 0;
+  padding: 0;
+  margin: 0 0 ${theme.spacing.lg};
+
+  legend {
+    margin-bottom: ${theme.spacing.sm};
+    color: ${theme.colors.text.secondary};
+  }
+`;
+
+/* Same tone as the wall in the photo, so the form sits in one picture. */
+const Stage = styled.div`
+  margin: 0 -${theme.spacing.md};
+  background-color: #c7b4a5;
+
+  @media (min-width: ${theme.breakpoints.sm}) {
+    margin: 0;
+  }
+`;
+
+const Panel = styled.div`
+  margin-top: ${theme.spacing.lg};
+  padding-left: ${theme.spacing.md};
+  border-left: 2px solid ${theme.colors.brand.rose};
+
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    gap: ${theme.spacing.md};
+  }
+
+  h3 span {
+    font-family: ${theme.typography.fontFamily.body};
+    font-size: 1.125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: ${theme.colors.brand.chocolate};
+  }
+
+  p {
+    margin-top: ${theme.spacing.xs};
+    color: ${theme.colors.text.secondary};
+  }
+`;
+
+const Cta = styled.a`
+  min-height: ${theme.touch.control};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: ${theme.spacing.xl};
+  font-weight: 500;
+  color: ${theme.colors.brand.cream};
+  background-color: ${theme.colors.brand.chocolate};
+  border-radius: ${theme.borderRadius.sm};
+
+  &:hover {
+    color: ${theme.colors.brand.cream};
+  }
+`;
+
+/** Table column of each measurement (0 is the size). */
+const COLUMN: Record<MeasureId, number> = { chest: 2, waist: 3, hips: 4 };
+const HEIGHT_HOW =
+  "Зріст: станьте без взуття спиною до стіни й виміряйте від підлоги до маківки.";
+
 export default function SizesPage() {
-  const t = useTranslations();
-  const sc = t.prices.sizeChart;
+  const sc = useTranslations().prices.sizeChart;
+  const [measure, setMeasure] = useState<MeasureId>("chest");
+  const [size, setSize] = useState<string | null>(null);
+  const row = sc.rows.find((r) => r[0] === size);
+  const valueOf = (id: MeasureId) => (row ? `${row[COLUMN[id]]} см` : undefined);
+  const active = MEASURES.find((m) => m.id === measure)!;
+  const col = COLUMN[measure];
+  const ask = `${TELEGRAM_CHAT_URL}?text=${encodeURIComponent(
+    "Вітаю! Не знаю свій розмір. Мої мірки: груди … см, талія … см, стегна … см, зріст … см.",
+  )}`;
 
   return (
-    <>
-      <SizesSection>
-        <Container>
-          <Breadcrumbs current={t.sizesPage.breadcrumb} />
-          <Split>
-            <Aside>
-              <PageTitle>{sc.title}</PageTitle>
-              <SectionSubtitle>{sc.lead}</SectionSubtitle>
-              <ButtonLink
-                href={TELEGRAM_CHAT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                $size="lg"
-              >
-                {sc.cta}
-              </ButtonLink>
-              <PricesLink>
-                <Link href="/prices">{sc.pricesLink}</Link>
-              </PricesLink>
-            </Aside>
+    <PageFrame>
+      <Crumbs items={[{ label: "Розмірна сітка" }]} />
+      <PageTitle>Розмірна сітка</PageTitle>
+      <Lede>{sc.lead}</Lede>
 
-            <div>
-              <TableScroll>
-                <Table>
-                  <thead>
-                    <tr>
-                      {sc.headers.map((h) => (
-                        <th key={h} scope="col">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sc.rows.map((row) => (
-                      <tr key={row[0]}>
-                        {row.map((cell, j) => (
-                          <td key={j}>{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </TableScroll>
-              <Note>{sc.note}</Note>
-            </div>
-          </Split>
-        </Container>
-      </SizesSection>
+      <TableWrap tabIndex={0} role="region" aria-labelledby="size-caption">
+        <Table>
+          <caption id="size-caption">Жіночий одяг, см</caption>
+          <thead>
+            <tr>
+              {sc.headers.map((h, i) => (
+                <th key={h} scope="col" data-col={i === col ? "" : undefined}>
+                  {h.replace(", см", "")}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sc.rows.map(([name, ...cells]) => (
+              <tr key={name} data-row={name === size ? "" : undefined}>
+                <th scope="row">{name}</th>
+                {cells.map((c, j) => (
+                  <td key={j} data-col={j + 1 === col ? "" : undefined}>
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </TableWrap>
+      <Small>
+        {sc.note} Сітки для чоловічого й дитячого одягу додамо згодом, а поки
+        надішліть нам свої мірки.
+      </Small>
 
-      <Contacts />
-    </>
+      <Measure id="measure" aria-labelledby="measure-title">
+        <h2 id="measure-title">Як зняти мірки</h2>
+        <Pick>
+          <legend>Ваш розмір, щоб побачити сантиметри</legend>
+          <SizeChips
+            name="measure-size"
+            sizes={sc.rows.map((r) => r[0])}
+            value={size}
+            onChange={setSize}
+            available={() => true}
+            wrap
+          />
+        </Pick>
+
+        <Stage>
+          <MeasureForm active={measure} onPick={setMeasure} valueOf={valueOf} />
+        </Stage>
+
+        <Panel aria-live="polite">
+          <h3>
+            {active.name}
+            {row && <span>{valueOf(measure)}</span>}
+          </h3>
+          <p>{active.how}</p>
+          <p>{HEIGHT_HOW}</p>
+        </Panel>
+        <Cta href={ask} target="_blank" rel="noopener noreferrer">
+          Не знаю свій розмір: написати нам
+        </Cta>
+      </Measure>
+    </PageFrame>
   );
 }
