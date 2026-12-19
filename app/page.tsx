@@ -1,28 +1,10 @@
 import { PageShell } from "./components/layout";
-import {
-  Hero,
-  About,
-  Course,
-  Instagram,
-  Services,
-  Prices,
-  Works,
-  Faq,
-  Contacts,
-} from "./components/sections";
+import HomePage from "./components/pages/HomePage";
 
 export default function Home() {
   return (
     <PageShell>
-      <Hero />
-      <Services />
-      <Course />
-      <Prices />
-      <Works />
-      <About />
-      <Faq />
-      <Instagram />
-      <Contacts />
+      <HomePage />
     </PageShell>
   );
 }
